@@ -25,7 +25,7 @@ app.get('/connectMongoDb',async(req,res)=>{
 app.post('/addlicense',async(req,res)=>{
   await connectMongoDb(process.env.LICENSEDB)
   const result = await licenserController(req.body)
-  console.log('Added license---',result)
+  console.log('Request License info--',result)
   res.send(result)
 
 })

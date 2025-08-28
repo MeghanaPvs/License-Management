@@ -2,7 +2,8 @@
 const express = require('express');
 require('dotenv').config()
 
-const connectMongoDb = require('./config/mongodb')
+const connectMongoDb = require('./config/mongodb')//to connect to db
+const licenserController = require('./controllers/requestLicenseController') //to add license of a customer
 
 const app = express();
 
@@ -18,6 +19,15 @@ app.get('/test', (req, res) => {
 app.get('/connectMongoDb',async(req,res)=>{
   const mongoConnResp= await connectMongoDb()
   res.status(200).send(mongoConnResp.message)
+})
+
+//RREQUEST  i.e ADD LICENSE TO DB
+app.post('/addlicense',async(req,res)=>{
+  await connectMongoDb(process.env.LICENSEDB)
+  const result = await licenserController(req.body)
+  console.log('Added license---',result)
+  res.send(result)
+
 })
 app.listen(process.env.PORT || 3000, () =>
   console.log('Express API listening on http://localhost:3000')
